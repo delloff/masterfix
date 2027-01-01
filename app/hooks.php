@@ -54,3 +54,22 @@ function site_price_label(array $s): string {
     $num = rtrim(rtrim(number_format($p, 2, '.', ''), '0'), '.');
     return 'от ' . $num . ' р.' . (!empty($s['unit']) ? ' / ' . $s['unit'] : '');
 }
+
+/** Короткая метка категории для чипсов в форме заказа */
+function site_chip_label(string $catSlug): string {
+    $map = [
+        'uslugi-santehnika' => 'Сантехника',
+        'uslugi-elektrika'  => 'Электрика',
+        'sborka-mebeli'     => 'Сборка мебели',
+        'master-na-chas'    => 'Мелкий ремонт',
+    ];
+    return $map[$catSlug] ?? '';
+}
+
+/** Минимальная цена «от» среди услуг категории (null = цен пока нет) */
+function site_category_min_price(string $catName): ?float {
+    $st = db()->prepare("SELECT MIN(price_from) FROM services WHERE category = ? AND published = 1 AND price_from > 0");
+    $st->execute([$catName]);
+    $v = $st->fetchColumn();
+    return ($v !== null && $v !== false) ? (float)$v : null;
+}

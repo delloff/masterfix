@@ -102,6 +102,16 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 }
 .burger span { width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
 
+/* Узкие телефоны: уплотняем шапку, чтобы бургер не обрезался */
+@media (max-width: 400px) {
+  .wrap { padding: 0 12px; }
+  .header__inner { gap: 6px; }
+  .logo__mark { width: 22px; height: 22px; }
+  .logo__name { font-size: 17px; }
+  .header__pill { padding: 6px 9px; font-size: 12px; gap: 6px; }
+  .burger { width: 36px; height: 36px; }
+}
+
 /* Десктопное меню */
 .nav { display: none; align-items: center; gap: 4px; }
 .nav > a, .nav__toggle {
@@ -205,8 +215,9 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 }
 .hero__sub { font-size: clamp(14px, 3.4vw, 17px); color: var(--muted); font-weight: 600; margin-bottom: 18px; max-width: 420px; }
 .hero__cta { margin-bottom: 16px; }
-.hero__form { display: flex; gap: 10px; margin-bottom: 16px; max-width: 480px; }
-.hero__form .field__box { flex: 1; background: #fff; }
+.hero__form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; max-width: 480px; }
+.hero__form .field__box { flex: 1; min-width: 230px; background: #fff; }
+.hero__form .form-error { flex-basis: 100%; margin: 0; }
 .hero__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero__chip {
   display: inline-flex; align-items: center; gap: 6px;
@@ -222,6 +233,13 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
   align-items: center; justify-content: center; font-size: clamp(64px, 14vw, 150px);
 }
 .hero__media.is-empty::after { content: '🧑‍🔧'; }
+
+/* Компактный hero для категорий и услуг (без фото) */
+.hero--compact .hero__inner { grid-template-columns: 1fr; padding-top: 22px; }
+.hero--compact .hero__content { padding-bottom: 22px; }
+.hero--compact .hero__title { font-size: clamp(24px, 5vw, 34px); }
+.hero--compact .hero__cta { display: inline-flex; }
+.hero__price { font-size: 19px; font-weight: 800; color: var(--accent-hover); margin-bottom: 14px; }
 
 /* ---------- Секции ---------- */
 .section { padding: 34px 0; }
@@ -243,6 +261,7 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 .svc-card__ico { font-size: 30px; line-height: 1; margin-bottom: 6px; }
 .svc-card__name { font-size: 15.5px; font-weight: 800; }
 .svc-card__price { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+.svc-card__desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
 .svc-card__cta { display: none; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--accent); align-self: flex-end; }
 
 /* Плашки доверия под карточками */
@@ -298,6 +317,68 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 }
 .faq__item[open] summary::after { transform: rotate(45deg); }
 .faq__answer { padding: 0 16px 15px; font-size: 14.5px; color: var(--muted); }
+
+/* ---------- Этапы работы ---------- */
+.steps { list-style: none; counter-reset: step; display: grid; gap: 12px; }
+.steps__item {
+  position: relative; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px 16px 16px 58px; font-size: 14px;
+}
+.steps__item::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent-hover); font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps__item b { display: block; font-size: 15px; margin-bottom: 2px; }
+.steps__item span { color: var(--muted); }
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .steps__item { padding: 54px 16px 16px; }
+  .steps__item::before { left: 16px; }
+}
+
+/* ---------- Перелинковка соседних услуг ---------- */
+.related { display: grid; gap: 8px; }
+.related a {
+  display: flex; justify-content: space-between; gap: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; font-size: 14.5px; font-weight: 600;
+}
+.related a:hover { border-color: var(--accent); color: var(--accent-hover); }
+.related a span { color: var(--muted); font-weight: 700; white-space: nowrap; }
+@media (min-width: 1024px) { .related { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Галерея ---------- */
+.gal-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.gal-cats a {
+  border: 1.5px solid var(--line); border-radius: 999px; background: #fff;
+  padding: 8px 14px; font-size: 13.5px; font-weight: 700;
+}
+.gal-cats a:hover { border-color: var(--accent); color: var(--accent-hover); }
+.gal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.gal-grid figure { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.gal-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 1024px) { .gal-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+
+/* ---------- CTA-полоса, пустые состояния, 404, страницы ---------- */
+.cta-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  border-radius: var(--radius-lg); padding: 20px; margin-top: 28px;
+}
+.cta-banner__title { font-size: 18px; font-weight: 800; }
+.cta-banner__sub { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+.empty-note {
+  background: #fff; border: 1.5px dashed var(--line); border-radius: var(--radius);
+  padding: 24px; text-align: center; color: var(--muted); font-size: 14.5px;
+}
+.section__note { color: var(--muted); font-size: 14.5px; margin: -8px 0 16px; max-width: 640px; }
+.price-note { font-size: 13px; color: var(--muted); padding: 12px 16px; background: var(--bg-soft); border-top: 1px solid var(--line); }
+.page-title { font-size: clamp(24px, 5vw, 34px); font-weight: 800; letter-spacing: -.01em; margin-bottom: 14px; }
+.nf { text-align: center; padding: 60px 0; }
+.nf__code { font-size: 64px; font-weight: 800; color: var(--accent); line-height: 1; }
+.nf p { color: var(--muted); margin: 10px 0 20px; }
 
 /* ---------- Подвал ---------- */
 .footer { background: var(--bg-soft); border-top: 1px solid var(--line); margin-top: 40px; }
@@ -459,4 +540,5 @@ body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 @media (max-width: 1023.98px) {
   .hero__form { display: none; }
   .hero__badge { display: none; }        /* на мобильном бейджа нет — по Вложению 1 */
+  .hero__chip--desktop { display: none; } /* третья плашка — только десктоп (Вложение 2) */
 }
