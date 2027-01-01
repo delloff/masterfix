@@ -1,5 +1,6 @@
 <?php
 // Главная — строго по макетам (моб. Вложение 1, десктоп Вложение 2).
+
 // Порядок карточек строго по макету, не зависит от сортировки в админке
 $popularOrder = ['uslugi-santehnika', 'uslugi-elektrika', 'sborka-mebeli', 'master-na-chas'];
 $popular = [];
@@ -13,8 +14,12 @@ foreach ($popularOrder as $pSlug) {
 // Как только у услуг появится price_from > 0, карточка сама покажет минимум из БД.
 $fallbackPrice = ['uslugi-santehnika' => 35, 'uslugi-elektrika' => 30, 'sborka-mebeli' => 40, 'master-na-chas' => 25];
 
-// Фото мастера: положи файл theme/assets/images/master.webp — заглушка исчезнет сама
-$hasMaster = is_file(ROOT_DIR . '/theme/assets/images/master.webp');
+// Фото мастера: ищем master.png или master.webp в theme/assets/images/
+// (нужен файл с ПРОЗРАЧНЫМ фоном, чтобы мастер стоял на градиенте, как в макете)
+$masterFile = is_file(ROOT_DIR . '/theme/assets/images/master.png')
+    ? 'master.png'
+    : (is_file(ROOT_DIR . '/theme/assets/images/master.webp') ? 'master.webp' : '');
+$hasMaster = $masterFile !== '';
 ?>
 <section class="hero">
   <div class="wrap hero__inner">
@@ -59,7 +64,7 @@ $hasMaster = is_file(ROOT_DIR . '/theme/assets/images/master.webp');
 
     <div class="hero__media<?= $hasMaster ? '' : ' is-empty' ?>">
       <?php if ($hasMaster): ?>
-      <img src="/assets/images/master.webp" alt="Мастер МастерФикс" width="430" height="430">
+      <img src="/assets/images/<?= e($masterFile) ?>" alt="Мастер МастерФикс" width="430" height="470">
       <?php endif; ?>
     </div>
   </div>
@@ -78,12 +83,14 @@ $hasMaster = is_file(ROOT_DIR . '/theme/assets/images/master.webp');
         $price = $min ?? ($fallbackPrice[$c['slug']] ?? null);
         $short = site_chip_label($c['slug']) ?: $c['name'];
       ?>
-      <button class="svc-card" type="button" data-modal-open data-category="<?= e(site_chip_label($c['slug'])) ?>">
+      <a class="svc-card" href="/<?= e($c['slug']) ?>/">
         <span class="svc-card__ico"><?= renderServiceIcon($c['slug']) ?></span>
         <span class="svc-card__name"><?= e($short) ?></span>
-        <span class="svc-card__price"><?= $price ? 'от ' . e(rtrim(rtrim(number_format((float)$price, 2, '.', ''), '0'), '.')) . ' BYN' : 'цена по запросу' ?></span>
-        <span class="svc-card__cta">Вызвать →</span>
-      </button>
+        <span class="svc-card__row">
+          <span class="svc-card__price"><?= $price ? 'от ' . e(rtrim(rtrim(number_format((float)$price, 2, '.', ''), '0'), '.')) . ' BYN' : 'цена по запросу' ?></span>
+          <span class="svc-card__cta" data-modal-open data-category="<?= e(site_chip_label($c['slug'])) ?>">Вызвать →</span>
+        </span>
+      </a>
       <?php endforeach; ?>
     </div>
 

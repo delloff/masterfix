@@ -82,7 +82,13 @@
   };
 
   $$('[data-modal-open]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(btn.dataset.category || ''));
+    btn.addEventListener('click', (e) => {
+      // Триггер может лежать внутри ссылки (карточка услуги):
+      // отменяем переход, открываем модалку с предвыбранной категорией
+      e.preventDefault();
+      e.stopPropagation();
+      openModal(btn.dataset.category || '');
+    });
   });
   if (modal) {
     $$('[data-modal-close]', modal).forEach((el) => el.addEventListener('click', closeModal));

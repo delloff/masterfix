@@ -37,6 +37,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.lock { overflow: hidden; }
+/* Место под фиксированную шапку, чтобы контент не залезал под неё */
+body { padding-top: var(--header-h); }
+/* Запрещаем горизонтальные сдвиги страницы и «прыжки» из-за полосы прокрутки */
+html, body { overflow-x: clip; }
+html { scrollbar-gutter: stable; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
@@ -72,7 +77,7 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 
 /* ---------- Шапка (липкая) ---------- */
 .header {
-  position: sticky; top: 0; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .header__inner { display: flex; align-items: center; gap: 12px; height: var(--header-h); }
@@ -200,8 +205,8 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 .drawer__messengers .btn { flex: 1; padding: 11px; font-size: 14px; }
 
 /* ---------- Hero ---------- */
-.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); overflow: hidden; }
-.hero__inner { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding-top: 26px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); overflow: hidden; padding-bottom: 0; }
+.hero__inner { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding-top: 26px; padding-bottom: 0; }
 .hero__content { position: relative; z-index: 2; padding-bottom: 24px; min-width: 0; }
 .hero__badge {
   display: inline-flex; align-items: center; gap: 6px;
@@ -225,8 +230,30 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
   padding: 8px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap;
 }
 .hero__chip svg { width: 14px; height: 14px; fill: var(--accent); }
-.hero__media { align-self: end; display: flex; align-items: flex-end; }
-.hero__media img { height: clamp(220px, 44vw, 430px); width: auto; object-fit: contain; }
+.hero__media {
+  position: relative;
+  align-self: end;              /* низ окна = низ голубого блока */
+  height: 480px;                /* высота «окна» на десктопе */
+  overflow: hidden;             /* ноги обрезаются нижней границей окна */
+  display: flex;
+  align-items: flex-start;      /* картинка прижата верхом → видно по пояс */
+  justify-content: flex-end;
+  background: transparent; border: 0; box-shadow: none;
+}
+/* Мягкое светлое свечение позади мастера */
+.hero__media::before {
+  content: ''; position: absolute; left: 50%; bottom: -8%; transform: translateX(-50%);
+  width: 135%; height: 115%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.hero__media img {
+  position: relative; z-index: 1;
+  height: 720px;                /* 1.5 от высоты окна → в кадр попадает верх по пояс */
+  width: auto; max-width: none;
+  object-fit: contain; object-position: top center;
+  background: transparent; border: 0; box-shadow: none;
+}
 /* Заглушка, пока нет файла master.webp */
 .hero__media.is-empty {
   width: clamp(120px, 30vw, 320px); height: clamp(220px, 44vw, 430px);
@@ -258,11 +285,18 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
   transition: border-color .15s, box-shadow .15s, transform .15s;
 }
 .svc-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
-.svc-card__ico { font-size: 30px; line-height: 1; margin-bottom: 6px; }
-.svc-card__name { font-size: 15.5px; font-weight: 800; }
+.svc-card__ico { line-height: 1; margin-bottom: 6px; }
+/* Размер иконок в карточках — как в макете (меняй только это число) */
+.svc-card__ico svg { width: 56px; height: 56px; }
+/* Иконки не обрезаются по границам viewBox */
+.svc-card__ico svg, .chip svg, .nav__drop svg, .drawer__group summary svg { overflow: visible; display: block; }
+.svc-card__name { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; }
 .svc-card__price { font-size: 13.5px; color: var(--muted); font-weight: 600; }
 .svc-card__desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
-.svc-card__cta { display: none; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--accent); align-self: flex-end; }
+/* Нижняя строка карточки: цена слева, «Вызвать» справа (как в макете) */
+.svc-card__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: auto; }
+.svc-card__cta { display: none; font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.svc-card:hover .svc-card__cta { color: var(--accent-hover); }
 
 /* Плашки доверия под карточками */
 .trust-row { display: flex; gap: 8px; margin: 16px 0 0; padding: 0 0 4px; overflow-x: auto; scrollbar-width: none; margin-left: 0; padding-left: 0; }
@@ -538,6 +572,8 @@ body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 
 /* Мобильная форма в hero скрыта (кнопка вместо неё) */
 @media (max-width: 1023.98px) {
+  .hero__media { justify-content: center; align-self: end; height: 250px; }
+  .hero__media img { height: 380px; }
   .hero__form { display: none; }
   .hero__badge { display: none; }        /* на мобильном бейджа нет — по Вложению 1 */
   .hero__chip--desktop { display: none; } /* третья плашка — только десктоп (Вложение 2) */
