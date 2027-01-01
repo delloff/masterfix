@@ -1,9 +1,15 @@
 <?php
 // Модальное окно быстрого заказа (по Вложению 3: Bottom Sheet на мобильных).
 // Страница услуги может заранее задать: $order_category (короткая метка чипса) и $order_service.
-$chips = ['Сантехника' => '🚿', 'Электрика' => '⚡', 'Сборка мебели' => '🪑', 'Мелкий ремонт' => '🔧'];
+// Чипсы: slug категории => подпись. Иконки — SVG через renderServiceIcon()
+$chips = [
+    'uslugi-santehnika' => 'Сантехника',
+    'uslugi-elektrika'  => 'Электрика',
+    'sborka-mebeli'     => 'Сборка мебели',
+    'master-na-chas'    => 'Мелкий ремонт',
+];
 $activeChip = $order_category ?? 'Сантехника';
-if (!isset($chips[$activeChip])) $activeChip = 'Сантехника';
+if (!in_array($activeChip, $chips, true)) $activeChip = 'Сантехника';
 ?>
 <div class="modal" id="orderModal" hidden>
   <div class="modal__overlay" data-modal-close></div>
@@ -25,9 +31,9 @@ if (!isset($chips[$activeChip])) $activeChip = 'Сантехника';
 
         <!-- Чипсы категорий -->
         <div class="chips">
-          <?php foreach ($chips as $label => $ico): ?>
+          <?php foreach ($chips as $slug => $label): ?>
           <button type="button" class="chip<?= $label === $activeChip ? ' is-active' : '' ?>" data-chip="<?= e($label) ?>">
-            <span><?= $ico ?></span><?= e($label) ?>
+            <?= renderServiceIcon($slug, 20) ?><?= e($label) ?>
           </button>
           <?php endforeach; ?>
         </div>

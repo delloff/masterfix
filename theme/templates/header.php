@@ -55,7 +55,7 @@ $navCats = db()->query("SELECT * FROM service_cats WHERE published = 1 ORDER BY 
         </a>
         <div class="nav__drop">
           <?php foreach ($navCats as $c): ?>
-          <a href="/<?= e($c['slug']) ?>/"><span class="nav__drop-ico"><?= e($c['icon']) ?></span><?= e($c['name']) ?></a>
+          <a href="/<?= e($c['slug']) ?>/"><?= renderServiceIcon($c['slug'], 20) ?><?= e($c['name']) ?></a>
           <?php endforeach; ?>
         </div>
       </div>
@@ -104,7 +104,7 @@ $navCats = db()->query("SELECT * FROM service_cats WHERE published = 1 ORDER BY 
       <a class="drawer__link" href="/uslugi/">Все услуги</a>
       <?php foreach ($navCats as $c): ?>
       <details class="drawer__group">
-        <summary><span><?= e($c['icon']) ?></span><?= e($c['name']) ?></summary>
+        <summary><?= renderServiceIcon($c['slug'], 20) ?><?= e($c['name']) ?></summary>
         <div class="drawer__sub">
           <?php foreach (site_category_services($c['name'], $c['slug']) as $s): ?>
           <a href="<?= e($s['url']) ?>"><?= e($s['title']) ?></a>

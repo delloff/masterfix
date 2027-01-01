@@ -72,7 +72,7 @@ $hasMaster = is_file(ROOT_DIR . '/theme/assets/images/master.webp');
         $short = site_chip_label($c['slug']) ?: $c['name'];
       ?>
       <button class="svc-card" type="button" data-modal-open data-category="<?= e(site_chip_label($c['slug'])) ?>">
-        <span class="svc-card__ico"><?= e($c['icon']) ?></span>
+        <span class="svc-card__ico"><?= renderServiceIcon($c['slug']) ?></span>
         <span class="svc-card__name"><?= e($short) ?></span>
         <span class="svc-card__price"><?= $price ? 'от ' . e(rtrim(rtrim(number_format((float)$price, 2, '.', ''), '0'), '.')) . ' BYN' : 'цена по запросу' ?></span>
         <span class="svc-card__cta">Вызвать →</span>
