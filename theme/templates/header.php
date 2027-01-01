@@ -13,7 +13,14 @@ $site = $site ?? get_site_settings();
 <body>
 <header class="site-header">
   <a class="logo" href="/"><?= e(SITE_NAME) ?></a>
-  <!-- Навигация (дропдаун как на Balkonika) появится на этапе дизайна -->
+  <nav class="main-nav">
+    <a href="/uslugi/">Услуги</a>
+    <a href="/price/">Цены</a>
+    <a href="/galereya/">Галерея</a>
+    <a href="/info/">Инфо</a>
+    <a href="/contacts/">Контакты</a>
+    <a href="/o-nas/">О нас</a>
+  </nav>
   <?php if (!empty($site['phone'])): ?>
   <a class="phone" href="tel:<?= e($site['phone']) ?>"><?= e($site['phone_display'] ?: $site['phone']) ?></a>
   <?php endif; ?>
