@@ -1,5 +1,5 @@
 <?php
-// SVG-иконки категорий MasterFix.
+// SVG-иконки категорий MasterFix (обновлённый набор).
 // Использование: renderServiceIcon($slug) — 44px (карточки),
 //                renderServiceIcon($slug, 20) — мелкие (чипсы, меню).
 
@@ -9,30 +9,33 @@ function renderServiceIcon(string $slug, int $size = 44): string {
     static $icons = [
         // Сантехника: кран с каплей
         'uslugi-santehnika' => '
-            <path d="M6 16H14V28H6V16Z" fill="#94A3B8" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M14 18H29C33.4183 18 37 21.5817 37 26V28H31V26C31 24.8954 30.1046 24 29 24H14V18Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M22 12V18" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-            <rect x="16" y="9" width="12" height="3.5" rx="1.75" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
-            <path d="M34 32C34 32 30 36.8 30 39.2C30 41.4091 31.7909 43.2 34 43.2C36.2091 43.2 38 41.4091 38 39.2C38 36.8 34 32 34 32Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>',
+            <rect x="6" y="15" width="4" height="12" rx="1.5" fill="#90A4AE" stroke="#263238" stroke-width="1.6"/>
+            <path d="M10 18H27C31.4183 18 35 21.5817 35 26V27.5H29.5V26C29.5 24.6193 28.3807 23.5 27 23.5H10V18Z" fill="#CFD8DC" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="19" y="13" width="3.5" height="5" fill="#B0BEC5" stroke="#263238" stroke-width="1.6"/>
+            <rect x="14.5" y="10" width="12.5" height="3.2" rx="1.6" fill="#C96A6A" stroke="#263238" stroke-width="1.6"/>
+            <path d="M32.25 31.5C32.25 31.5 29 35.6 29 37.75C29 39.5449 30.4551 41 32.25 41C34.0449 41 35.5 39.5449 35.5 37.75C35.5 35.6 32.25 31.5 32.25 31.5Z" fill="#64B5F6" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>',
         // Электрика: молния
         'uslugi-elektrika' => '
-            <path d="M27 6L12 26H24L21 42L36 22H24L27 6Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+            <path d="M26.5 7L13 25.5H23.5L21 41L35 22.5H24.5L26.5 7Z" fill="#FFD54F" stroke="#263238" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
         // Сборка мебели: шкаф и шуруповерт
         'sborka-mebeli' => '
-            <rect x="7" y="8" width="20" height="32" rx="2" fill="#D97706" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
-            <line x1="17" y1="8" x2="17" y2="32" stroke="#1E293B" stroke-width="2.2"/>
-            <line x1="7" y1="32" x2="27" y2="32" stroke="#1E293B" stroke-width="2.2"/>
-            <circle cx="14" cy="21" r="1.2" fill="#1E293B"/>
-            <circle cx="20" cy="21" r="1.2" fill="#1E293B"/>
-            <path d="M25 22H38C39.6569 22 41 23.3431 41 25C41 26.6569 39.6569 28 38 28H25V22Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
-            <path d="M21 23.5H25V26.5H21V23.5Z" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
-            <path d="M31 28L29 38H35L36.5 28H31Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
-            <rect x="28" y="38" width="8" height="3.5" rx="1" fill="#475569" stroke="#1E293B" stroke-width="2"/>',
+            <rect x="8" y="8" width="18" height="31" rx="1.5" fill="#E6C39C" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>
+            <line x1="17" y1="8" x2="17" y2="29" stroke="#263238" stroke-width="1.5"/>
+            <line x1="8" y1="29" x2="26" y2="29" stroke="#263238" stroke-width="1.5"/>
+            <line x1="8" y1="34" x2="26" y2="34" stroke="#263238" stroke-width="1.5"/>
+            <circle cx="14.5" cy="19" r="1" fill="#263238"/>
+            <circle cx="19.5" cy="19" r="1" fill="#263238"/>
+            <line x1="15.5" y1="31.5" x2="18.5" y2="31.5" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="15.5" y1="36.5" x2="18.5" y2="36.5" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="22" y="21.5" width="4" height="3.5" rx="0.8" fill="#78909C" stroke="#263238" stroke-width="1.5"/>
+            <path d="M26 20H37C38.6569 20 40 21.3431 40 23C40 24.6569 38.6569 26 37 26H26V20Z" fill="#FFD54F" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M31.5 26L30 35.5H35L36.5 26H31.5Z" fill="#FFD54F" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="29" y="35.5" width="7" height="3.5" rx="1" fill="#607D8B" stroke="#263238" stroke-width="1.6"/>',
         // Мелкий ремонт: гаечный ключ и молоток
         'master-na-chas' => '
-            <path d="M18.5 19.5L34.5 35.5C35.8807 36.8807 35.8807 39.1193 34.5 40.5C33.1193 41.8807 30.8807 41.8807 29.5 40.5L13.5 24.5C10.5 25.2 7.3 24.3 5.2 22.1C3.1 20 2.3 16.9 3 14L7.5 18.5L11.5 17.5L12.5 13.5L8 9C10.9 8.3 14 9.1 16.1 11.2C18.3 13.3 19.2 16.5 18.5 19.5Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
-            <path d="M26 22L11 37C9.89543 38.1046 9.89543 39.8954 11 41C12.1046 42.1046 13.8954 42.1046 15 41L30 26L26 22Z" fill="#F97316" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
-            <path d="M24 14L33 5L38 10L35 13L41 19L37 23L31 17L28 20L24 14Z" fill="#94A3B8" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>',
+            <path d="M18.2 19.5L35.5 36.8C36.6 37.9 36.6 39.7 35.5 40.8C34.4 41.9 32.6 41.9 31.5 40.8L14.2 23.5C11.4 24.2 8.3 23.4 6.2 21.3C4.1 19.2 3.3 16.2 4 13.5L8.2 17.7L11.8 16.8L12.7 13.2L8.5 9C11.2 8.3 14.2 9.1 16.3 11.2C18.4 13.3 19.2 16.5 18.2 19.5Z" fill="#CFD8DC" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M26.5 21.5L11.5 36.5C10.4 37.6 10.4 39.4 11.5 40.5C12.6 41.6 14.4 41.6 15.5 40.5L30.5 25.5L26.5 21.5Z" fill="#F28B50" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M24.5 14.5L32.5 6.5L37 11L34.5 13.5L40 19L36.5 22.5L31 17L28.5 19.5L24.5 14.5Z" fill="#90A4AE" stroke="#263238" stroke-width="1.6" stroke-linejoin="round"/>',
     ];
 
     if (isset($icons[$slug])) {

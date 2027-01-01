@@ -265,7 +265,7 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 .svc-card__cta { display: none; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--accent); align-self: flex-end; }
 
 /* Плашки доверия под карточками */
-.trust-row { display: flex; gap: 8px; margin-top: 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.trust-row { display: flex; gap: 8px; margin: 16px 0 0; padding: 0 0 4px; overflow-x: auto; scrollbar-width: none; margin-left: 0; padding-left: 0; }
 .trust-row::-webkit-scrollbar { display: none; }
 .trust-badge {
   display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;

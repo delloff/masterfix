@@ -1,6 +1,13 @@
 <?php
 // Главная — строго по макетам (моб. Вложение 1, десктоп Вложение 2).
-$popular = array_slice($cats, 0, 4); // первые 4 категории по порядку из админки
+// Порядок карточек строго по макету, не зависит от сортировки в админке
+$popularOrder = ['uslugi-santehnika', 'uslugi-elektrika', 'sborka-mebeli', 'master-na-chas'];
+$popular = [];
+foreach ($popularOrder as $pSlug) {
+    foreach ($cats as $c) {
+        if ($c['slug'] === $pSlug) { $popular[] = $c; break; }
+    }
+}
 
 // Временные цены «от» из макета — пока реальные не заполнены в админке.
 // Как только у услуг появится price_from > 0, карточка сама покажет минимум из БД.
