@@ -67,6 +67,9 @@ $hasMaster = $masterFile !== '';
       <img src="/assets/images/<?= e($masterFile) ?>" alt="Мастер МастерФикс" width="430" height="470">
       <?php endif; ?>
     </div>
+
+    <?php // Стикеры-задачи вокруг мастера: редактируются в админке (блоки страницы «Главная») ?>
+    <?= render_page_blocks($pdo, 'home', 'stickers') ?>
   </div>
 </section>
 

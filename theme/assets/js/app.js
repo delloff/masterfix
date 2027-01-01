@@ -176,4 +176,42 @@
       }
     });
   });
+  /* ---------- Стикеры-задачи в hero (десктоп) ---------- */
+  $$('.sticky-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      // 1) Выделение: активна только нажатая закладка
+      $$('.sticky-tab').forEach((t) => t.classList.toggle('is-selected', t === tab));
+
+      const task = tab.dataset.task || '';
+      const cat  = tab.dataset.category || '';
+
+      // 2) Подставляем задачу и категорию в скрытые поля форм (hero и модалка)
+      $$('.js-order-form').forEach((form) => {
+        const svc = form.querySelector('input[name="service"]');
+        const catIn = form.querySelector('input[name="category"]');
+        if (svc) svc.value = task;
+        if (catIn && cat) catIn.value = cat;
+      });
+      // В модалке: активный чипс категории + текст проблемы, если поле пустое
+      if (modal) {
+        if (cat) activateChip(cat);
+        const ta = modal.querySelector('textarea[name="message"]');
+        if (ta && !ta.value.trim() && task) ta.value = task;
+      }
+
+      // 3) Фокус на телефон hero-формы + оранжевый импульс рамки на 1 секунду
+      const heroForm = $('.hero__form');
+      const phone = heroForm ? heroForm.querySelector('input[name="phone"]') : null;
+      if (phone) {
+        phone.focus();
+        const box = phone.closest('.field__box');
+        if (box) {
+          box.classList.remove('is-pulse');
+          void box.offsetWidth; // перезапуск анимации
+          box.classList.add('is-pulse');
+          setTimeout(() => box.classList.remove('is-pulse'), 1000);
+        }
+      }
+    });
+  });
 })();

@@ -23,6 +23,12 @@
   --shadow: 0 10px 30px rgba(15, 23, 42, .08);
   --header-h: 64px;
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* ===== ПОСАДКА МАСТЕРА В HERO: три независимые ручки ===== */
+  --master-size: 580px;                  /* размер персонажа. Больше = крупнее, посадка не меняется */
+  --master-top: -30px;                    /* вертикаль: меньше = голова выше (0 = вплотную к верху блока) */
+  --master-window: clamp(300px, 38vw, 540px); /* ширина зоны справа под мастера */
+  --master-window-h: auto;               /* высота окна: на мобильном переопределяется */
 }
 
 /* ---------- База ---------- */
@@ -205,7 +211,7 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 .drawer__messengers .btn { flex: 1; padding: 11px; font-size: 14px; }
 
 /* ---------- Hero ---------- */
-.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); overflow: hidden; padding-bottom: 0; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); overflow: hidden; padding: 0; }
 .hero__inner { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding-top: 26px; padding-bottom: 0; }
 .hero__content { position: relative; z-index: 2; padding-bottom: 24px; min-width: 0; }
 .hero__badge {
@@ -232,12 +238,9 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 .hero__chip svg { width: 14px; height: 14px; fill: var(--accent); }
 .hero__media {
   position: relative;
-  align-self: end;              /* низ окна = низ голубого блока */
-  height: 480px;                /* высота «окна» на десктопе */
-  overflow: hidden;             /* ноги обрезаются нижней границей окна */
-  display: flex;
-  align-items: flex-start;      /* картинка прижата верхом → видно по пояс */
-  justify-content: flex-end;
+  overflow: hidden;             /* всё, что выходит за окно, не видно */
+  width: var(--master-window);
+  height: var(--master-window-h);
   background: transparent; border: 0; box-shadow: none;
 }
 /* Мягкое светлое свечение позади мастера */
@@ -248,10 +251,11 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
   pointer-events: none;
 }
 .hero__media img {
-  position: relative; z-index: 1;
-  height: 720px;                /* 1.5 от высоты окна → в кадр попадает верх по пояс */
+  position: absolute; z-index: 1;
+  top: var(--master-top);       /* посадка по вертикали — НЕ влияет на размер */
+  right: 0;                     /* прижат к правому краю зоны */
+  height: var(--master-size);   /* размер персонажа — НЕ влияет на посадку */
   width: auto; max-width: none;
-  object-fit: contain; object-position: top center;
   background: transparent; border: 0; box-shadow: none;
 }
 /* Заглушка, пока нет файла master.webp */
@@ -267,6 +271,51 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 .hero--compact .hero__title { font-size: clamp(24px, 5vw, 34px); }
 .hero--compact .hero__cta { display: inline-flex; }
 .hero__price { font-size: 19px; font-weight: 800; color: var(--accent-hover); margin-bottom: 14px; }
+
+/* ---------- Стикеры-закладки вокруг мастера (только десктоп) ---------- */
+.hero-stickers { display: none; }
+.sticky-tab {
+  pointer-events: auto;
+  position: absolute;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 9px 14px 9px 22px;
+  font-size: 13px; font-weight: 600; color: #0F172A;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, .08);
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.sticky-tab__glue { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; border-radius: 6px 0 0 6px; }
+.sticky-tab__text { position: relative; }
+.sticky-tab--yellow { background: rgba(254, 240, 138, .92); transform: rotate(-4deg); }
+.sticky-tab--yellow .sticky-tab__glue { background: #FACC15; }
+.sticky-tab--cyan { background: rgba(165, 243, 252, .92); transform: rotate(3deg); }
+.sticky-tab--cyan .sticky-tab__glue { background: #22D3EE; }
+.sticky-tab--orange { background: rgba(254, 215, 170, .92); transform: rotate(-2.5deg); }
+.sticky-tab--orange .sticky-tab__glue { background: #FB923C; }
+.sticky-tab--green { background: rgba(187, 247, 208, .92); transform: rotate(4deg); }
+.sticky-tab--green .sticky-tab__glue { background: #4ADE80; }
+/* Расстановка по макету (проценты от баннера — крути при желании) */
+.sticky-tab:nth-child(1) { top: 6%;  right: 34%; }  /* жёлтая сверху слева от мастера */
+.sticky-tab:nth-child(2) { top: 34%; right: 41%; }  /* голубая по центру слева */
+.sticky-tab:nth-child(3) { top: 66%; right: 36%; }  /* оранжевая снизу слева у молотка */
+.sticky-tab:nth-child(4) { top: 16%; right: 2%;  }  /* зелёная справа сверху от плеча */
+/* Наведение: закладка «отклеивается» */
+.sticky-tab:hover { transform: rotate(0deg) translateY(-4px) scale(1.04); box-shadow: 0 12px 24px rgba(15, 23, 42, .14); }
+/* Выбранная: оранжевая рамка + галочка */
+.sticky-tab.is-selected { border-color: #F97316; }
+.sticky-tab.is-selected .sticky-tab__text::after { content: ' ✓'; color: #F97316; font-weight: 800; }
+@media (min-width: 1024px) {
+  .hero-stickers { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+}
+/* Оранжевый импульс на поле телефона после клика по стикеру */
+.field__box.is-pulse { animation: phonePulse 1s ease; }
+@keyframes phonePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(249, 115, 22, .45); border-color: var(--accent); }
+  100% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); border-color: var(--line); }
+}
 
 /* ---------- Секции ---------- */
 .section { padding: 34px 0; }
@@ -570,11 +619,46 @@ body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
   .modal__grabber { display: none; }
 }
 
-/* Мобильная форма в hero скрыта (кнопка вместо неё) */
+/* ============================================================
+   МОБИЛЬНАЯ ВЕРСИЯ (до 1023px) — по макету Вложение 1
+   ============================================================ */
 @media (max-width: 1023.98px) {
-  .hero__media { justify-content: center; align-self: end; height: 250px; }
-  .hero__media img { height: 380px; }
-  .hero__form { display: none; }
-  .hero__badge { display: none; }        /* на мобильном бейджа нет — по Вложению 1 */
-  .hero__chip--desktop { display: none; } /* третья плашка — только десктоп (Вложение 2) */
+  /* Мобильные ручки мастера (десктопные значения выше не меняются) */
+  :root {
+    --master-size: 320px;        /* размер мастера */
+    --master-top: 0px;           /* сдвиг картинки внутри окна */
+    --master-window: 54vw;       /* ширина окна справа */
+    --master-window-h: 250px;    /* высота окна: больше = голова выше */
+  }
+
+  /* Текст слева во всю колонку, мастер — абсолютным окном справа внизу */
+  .hero__inner { grid-template-columns: 1fr; padding-top: 18px; }
+  .hero__content { padding-right: 42%; padding-bottom: 22px; }
+  .hero__media { position: absolute; right: 0; bottom: 0; }
+  .hero__media img { right: auto; left: 62%; transform: translateX(-50%); }
+
+  /* Бейдж виден, как в макете */
+  .hero__badge { display: inline-flex; padding: 6px 12px; font-size: 12px; margin-bottom: 12px; }
+
+  .hero__title { font-size: clamp(24px, 7.2vw, 32px); margin-bottom: 10px; }
+  .hero__sub { font-size: 14px; margin-bottom: 14px; }
+
+  /* Форма: инпут телефона, под ним кнопка на всю ширину колонки */
+  .hero__form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; max-width: none; }
+  .hero__form .field__box { min-width: 0; }
+  .hero__form .btn { width: 100%; }
+  .hero__cta { display: none; }  /* кнопка «Вызвать мастера» теперь внутри формы */
+
+  /* Плашки в один ряд */
+  .hero__chips { gap: 6px; flex-wrap: nowrap; margin-right: -12%; }
+  .hero__chip { padding: 6px 8px; font-size: 11px; gap: 5px; }
+  .hero__chip svg { width: 12px; height: 12px; }
+  .hero__chip--desktop { display: none; }
+
+  /* «Вызвать →» в карточках услуг на мобильном (как в макете) */
+  .svc-card__cta { display: inline-flex; }
+    @media (max-width: 380px) {
+    .hero__chip { font-size: 10px; padding: 5px 7px; }
+    .hero__chip svg { width: 11px; height: 11px; }
+  }
 }
