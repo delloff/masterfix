@@ -102,8 +102,6 @@ INSERT INTO services (category, title, slug, `order`, published) VALUES
 INSERT IGNORE INTO pages (title, slug, show_in_menu, menu_order, published) VALUES
 ('Главная','home',0,0,1),
 ('Услуги','uslugi',0,1,1),
-('Цены','price',0,2,1),
-('Галерея','gallery',0,3,1),
 ('Инфо','info',1,4,1),
 ('Контакты','contacts',1,5,1),
 ('О нас','o-nas',1,6,1),

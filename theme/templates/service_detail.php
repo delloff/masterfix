@@ -27,25 +27,11 @@ foreach (get_page_blocks($pdo, $service['slug']) as $b) {
     }
 }
 
-// Микроразметка: хлебные крошки + FAQ
-$bcItems = [
-    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => 'https://' . SITE_DOMAIN . '/'],
-    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Услуги', 'item' => 'https://' . SITE_DOMAIN . '/uslugi/'],
-];
-if ($category) $bcItems[] = ['@type' => 'ListItem', 'position' => 3, 'name' => $category['name'], 'item' => 'https://' . SITE_DOMAIN . '/' . $category['slug'] . '/'];
-$bcItems[] = ['@type' => 'ListItem', 'position' => count($bcItems) + 1, 'name' => $service['title']];
-$bcLd = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $bcItems];
+// Микроразметка FAQ для поисковиков
 $faqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(function ($f) {
     return ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]];
 }, $faq)];
 ?>
-<div class="wrap">
-  <nav class="breadcrumbs" aria-label="Хлебные крошки">
-    <a href="/">Главная</a><span><a href="/uslugi/">Услуги</a></span>
-    <?php if ($category): ?><span><a href="/<?= e($category['slug']) ?>/"><?= e($category['name']) ?></a></span><?php endif; ?>
-    <span><?= e($service['title']) ?></span>
-  </nav>
-</div>
 
 <section class="hero hero--compact">
   <div class="wrap hero__inner">

@@ -3,19 +3,7 @@
 $services = site_category_services($category['name'], $category['slug']);
 $order_category = site_chip_label($category['slug']);
 $catContent = trim((string)($category['content'] ?? ''));
-
-// Хлебные крошки для поисковиков (Schema.org)
-$bcLd = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
-    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => 'https://' . SITE_DOMAIN . '/'],
-    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Услуги', 'item' => 'https://' . SITE_DOMAIN . '/uslugi/'],
-    ['@type' => 'ListItem', 'position' => 3, 'name' => $category['name']],
-]];
 ?>
-<div class="wrap">
-  <nav class="breadcrumbs" aria-label="Хлебные крошки">
-    <a href="/">Главная</a><span><a href="/uslugi/">Услуги</a></span><span><?= e($category['name']) ?></span>
-  </nav>
-</div>
 
 <section class="hero hero--compact">
   <div class="wrap hero__inner">
@@ -61,5 +49,3 @@ $bcLd = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemL
     <?php if ($catContent !== ''): ?><div class="content"><?= $catContent ?></div><?php endif; ?>
   </div>
 </section>
-
-<script type="application/ld+json"><?= json_encode($bcLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>

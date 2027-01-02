@@ -375,10 +375,7 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 .price-table td:last-child { white-space: nowrap; font-weight: 800; text-align: right; }
 .price-table th:last-child { text-align: right; }
 
-/* ---------- Хлебные крошки / контент ---------- */
-.breadcrumbs { font-size: 13px; color: var(--muted); padding: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.breadcrumbs a:hover { color: var(--accent-hover); }
-.breadcrumbs span::before { content: '/'; margin-right: 6px; color: var(--line); }
+/* ---------- Контент ---------- */
 .content { font-size: 15.5px; color: var(--ink); }
 .content h2 { font-size: 22px; font-weight: 800; margin: 24px 0 10px; }
 .content h3 { font-size: 18px; font-weight: 800; margin: 18px 0 8px; }

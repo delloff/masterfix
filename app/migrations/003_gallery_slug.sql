@@ -1,7 +1,6 @@
--- masterfix 003: чистка дублей служебных страниц + порядок меню по макету
--- Ядро (005_sys_pages) создало prices и gallery, сид сайта — price и galereya.
--- Оставляем слаги сайта: /price/ и /gallery/ (системные, всегда в шапке).
-DELETE FROM pages WHERE slug IN ('prices', 'galereya');
+-- masterfix 003: чистка дублей служебных страниц + меню + наполнение «Инфо»
+-- Ядро (005) создаёт prices и gallery, сид сайта добавил price и galereya — убираем дубли сайта.
+DELETE FROM pages WHERE slug IN ('price', 'galereya');
 
 -- SEO-записи удалённых страниц не оставляем сиротами
 DELETE sm FROM seo_meta sm
@@ -13,3 +12,11 @@ UPDATE pages SET show_in_menu = 1, menu_order = 1 WHERE slug = 'garantiya';
 UPDATE pages SET show_in_menu = 1, menu_order = 2 WHERE slug = 'contacts';
 UPDATE pages SET show_in_menu = 1, menu_order = 3 WHERE slug = 'o-nas';
 UPDATE pages SET show_in_menu = 0 WHERE slug = 'info';
+
+-- Страница «Инфо»: ссылки на Гарантию, Статьи, Вакансии (как на балконике)
+UPDATE pages SET content = '<p>Полезная информация о нашей работе:</p>
+<ul>
+<li><a href="/garantiya/">Гарантия</a> — 1 год на все работы</li>
+<li><a href="/stati/">Статьи</a> — советы по ремонту и уходу за домом</li>
+<li><a href="/vakansii/">Вакансии</a> — присоединяйтесь к команде</li>
+</ul>' WHERE slug = 'info';
