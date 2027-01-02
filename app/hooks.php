@@ -50,13 +50,16 @@ function site_price_label(array $s): string {
     return 'от ' . $num . ' р.' . (!empty($s['unit']) ? ' / ' . $s['unit'] : '');
 }
 
-/** Стартовый набор стикеров для блока «Стикеры-задачи» (контент сайта, не ядра) */
+/** Стартовый набор стикеров для блока «Стикеры-задачи» (контент сайта, не ядра).
+ *  Порядок важен: позиции закладок вокруг мастера задаются по порядку в CSS. */
 function site_default_stickers(): array {
     return [
-        ['text' => '⚡ Замена розетки', 'category' => 'Электрика',     'color' => 'yellow'],
-        ['text' => '💧 Течет кран',    'category' => 'Сантехника',    'color' => 'cyan'],
-        ['text' => '🪚 Собрать шкаф',  'category' => 'Сборка мебели', 'color' => 'orange'],
-        ['text' => '📺 Повесить ТВ',   'category' => 'Мелкий ремонт', 'color' => 'green'],
+        ['text' => 'Замена розетки', 'category' => 'Электрика',     'color' => 'yellow'],
+        ['text' => 'Повесить ТВ',    'category' => 'Мелкий ремонт', 'color' => 'green'],
+        ['text' => 'Течет кран',     'category' => 'Сантехника',    'color' => 'cyan'],
+        ['text' => 'Замена замка',   'category' => 'Мелкий ремонт', 'color' => 'purple'],
+        ['text' => 'Собрать шкаф',   'category' => 'Сборка мебели', 'color' => 'orange'],
+        ['text' => 'Навеска полок',  'category' => 'Мелкий ремонт', 'color' => 'pink'],
     ];
 }
 

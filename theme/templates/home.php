@@ -1,7 +1,8 @@
 <?php
-// Главная — строго по макетам (моб. Вложение 1, десктоп Вложение 2).
+// Главная v2 по макету: сетка-миллиметровка, мастер со стикерами,
+// жёлтая бегущая строка, популярные услуги с иконками-картинками.
 
-// Порядок карточек строго по макету, не зависит от сортировки в админке
+// Порядок карточек строго по макету
 $popularOrder = ['uslugi-santehnika', 'uslugi-elektrika', 'sborka-mebeli', 'master-na-chas'];
 $popular = [];
 foreach ($popularOrder as $pSlug) {
@@ -10,99 +11,102 @@ foreach ($popularOrder as $pSlug) {
     }
 }
 
-// Временные цены «от» из макета — пока реальные не заполнены в админке.
-// Как только у услуг появится price_from > 0, карточка сама покажет минимум из БД.
+// Временные цены «от» из макета — пока реальные не заполнены в админке
 $fallbackPrice = ['uslugi-santehnika' => 35, 'uslugi-elektrika' => 30, 'sborka-mebeli' => 40, 'master-na-chas' => 25];
 
-// Фото мастера: ищем master.png или master.webp в theme/assets/images/
-// (нужен файл с ПРОЗРАЧНЫМ фоном, чтобы мастер стоял на градиенте, как в макете)
+// Описания и файлы иконок карточек (иконки: theme/assets/images/icons/)
+$popularMeta = [
+    'uslugi-santehnika' => ['icon' => 'santehnika.png',    'desc' => 'Устранение засоров, ремонт смесителей, установка сантехники'],
+    'uslugi-elektrika'  => ['icon' => 'elektrika.png',     'desc' => 'Замена розеток, монтаж люстр, ремонт проводки'],
+    'sborka-mebeli'     => ['icon' => 'sborka-mebeli.png', 'desc' => 'Сборка шкафов, кухонь, диванов и комодов'],
+    'master-na-chas'    => ['icon' => 'melkiy-remont.png', 'desc' => 'Навеска полок, карнизов, зеркал, замена замков и фурнитуры'],
+];
+
+// Фото мастера: master.png или master.webp в theme/assets/images/
 $masterFile = is_file(ROOT_DIR . '/theme/assets/images/master.png')
     ? 'master.png'
     : (is_file(ROOT_DIR . '/theme/assets/images/master.webp') ? 'master.webp' : '');
 $hasMaster = $masterFile !== '';
+
+// Бегущая строка: список задач (редактируется здесь)
+$tickerItems = ['ЗАМЕНА РОЗЕТОК', 'РЕМОНТ СМЕСИТЕЛЯ', 'СБОРКА МЕБЕЛИ', 'НАВЕСКА ТВ И ПОЛОК', 'ЗАМЕНА ЗАМКОВ', 'УСТАНОВКА КАРНИЗОВ'];
 ?>
-<section class="hero">
+<section class="hero hero--home">
   <div class="wrap hero__inner">
     <div class="hero__content">
-      <span class="hero__badge"><b>★</b> Срочный выезд по Минску</span>
+      <span class="hero__badge">
+        <svg viewBox="0 0 24 24" width="13" height="13"><path fill="#F97316" d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        Срочный выезд по Минску
+      </span>
       <h1 class="hero__title">Мастер на час<br>за 45 минут</h1>
       <p class="hero__sub">Сантехника, электрика, сборка мебели с гарантией 1 год</p>
 
-      <!-- Мобильный CTA: открывает модалку -->
-      <button class="btn btn--accent hero__cta" type="button" data-modal-open>Вызвать мастера →</button>
+      <div class="hero__actions">
+        <button class="btn btn--accent" type="button" data-modal-open>Вызвать мастера →</button>
+        <a class="btn btn--ghost" href="/price/">Рассчитать стоимость</a>
+      </div>
 
-      <!-- Десктоп: встроенная форма (по Вложению 2) -->
-      <form class="hero__form js-order-form" novalidate>
-        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-        <input type="hidden" name="category" value="">
-        <input type="hidden" name="service" value="">
-        <input type="hidden" name="source" value="">
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <span class="field__box">
-          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-          <input type="tel" name="phone" data-phone-mask inputmode="tel" placeholder="+375 (__) ___-__-__" autocomplete="tel">
-        </span>
-        <button class="btn btn--accent" type="submit">Вызвать мастера →</button>
-        <p class="form-error" data-form-error hidden></p>
-      </form>
-
-      <div class="hero__chips">
-        <span class="hero__chip">
-          <svg viewBox="0 0 24 24"><path d="M9 2h6M12 8v5l3 2M12 22a8 8 0 100-16 8 8 0 000 16z" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"/></svg>
-          Приезд за 45 мин
-        </span>
-        <span class="hero__chip">
-          <svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z" fill="none" stroke="#F97316" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"/></svg>
-          Гарантия 1 год
-        </span>
-        <span class="hero__chip hero__chip--desktop">
-          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="#F97316" stroke-width="2"/><path d="M2 10h20" stroke="#F97316" stroke-width="2"/></svg>
-          Оплата после работы
-        </span>
+      <div class="hero__rating">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <b>4.9/5</b> на основе более 2 500 отзывов
       </div>
     </div>
 
     <div class="hero__media<?= $hasMaster ? '' : ' is-empty' ?>">
+      <?php // Декор за мастером: пунктирный круг, шестерёнки, искры ?>
+      <span class="hero__deco-circle" aria-hidden="true"></span>
+      <svg class="hero__gear hero__gear--1" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13c.04-.32.06-.66.06-1s-.02-.68-.06-1l2.1-1.65a.5.5 0 00.12-.64l-2-3.46a.5.5 0 00-.6-.22l-2.49 1a7.3 7.3 0 00-1.73-1l-.38-2.65A.5.5 0 0014 1h-4a.5.5 0 00-.5.42l-.38 2.65c-.63.26-1.21.6-1.73 1l-2.49-1a.5.5 0 00-.6.22l-2 3.46a.5.5 0 00.12.64L4.6 11c-.04.32-.06.66-.06 1s.02.68.06 1l-2.1 1.65a.5.5 0 00-.12.64l2 3.46c.14.24.42.34.6.22l2.49-1c.52.4 1.1.74 1.73 1l.38 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.38-2.65a7.3 7.3 0 001.73-1l2.49 1c.18.12.46.02.6-.22l2-3.46a.5.5 0 00-.12-.64L19.4 13zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg>
+      <svg class="hero__gear hero__gear--2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13c.04-.32.06-.66.06-1s-.02-.68-.06-1l2.1-1.65a.5.5 0 00.12-.64l-2-3.46a.5.5 0 00-.6-.22l-2.49 1a7.3 7.3 0 00-1.73-1l-.38-2.65A.5.5 0 0014 1h-4a.5.5 0 00-.5.42l-.38 2.65c-.63.26-1.21.6-1.73 1l-2.49-1a.5.5 0 00-.6.22l-2 3.46a.5.5 0 00.12.64L4.6 11c-.04.32-.06.66-.06 1s.02.68.06 1l-2.1 1.65a.5.5 0 00-.12.64l2 3.46c.14.24.42.34.6.22l2.49-1c.52.4 1.1.74 1.73 1l.38 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.38-2.65a7.3 7.3 0 001.73-1l2.49 1c.18.12.46.02.6-.22l2-3.46a.5.5 0 00-.12-.64L19.4 13zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg>
+      <span class="hero__spark hero__spark--1" aria-hidden="true">✦</span>
+      <span class="hero__spark hero__spark--2" aria-hidden="true">✦</span>
+      <span class="hero__spark hero__spark--3" aria-hidden="true">✦</span>
       <?php if ($hasMaster): ?>
-      <img src="/assets/images/<?= e($masterFile) ?>" alt="Мастер МастерФикс" width="430" height="470">
+      <img src="/assets/images/<?= e($masterFile) ?>" alt="Мастер МастерФикс">
       <?php endif; ?>
     </div>
 
-    <?php // Стикеры-задачи вокруг мастера: редактируются в админке (блоки страницы «Главная») ?>
+    <?php // Стикеры-задачи вокруг мастера: редактируются в админке (блоки главной) ?>
     <?= render_page_blocks($pdo, 'home', 'stickers') ?>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="section__title">Популярные услуги</h2>
-      <a class="section__all" href="/uslugi/">Все услуги →</a>
+<?php // Жёлтая бегущая строка: две одинаковые ленты для бесшовного цикла ?>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <?php for ($g = 0; $g < 2; $g++): ?>
+    <div class="ticker__group">
+      <?php foreach ($tickerItems as $t): ?><span><?= e($t) ?></span><i>✦</i><?php endforeach; ?>
     </div>
+    <?php endfor; ?>
+  </div>
+</div>
 
-    <div class="svc-grid">
+<section class="section popular">
+  <div class="wrap">
+    <div class="popular__head">
+      <h2 class="popular__title">Наши популярные услуги</h2>
+      <p class="popular__sub">Решим любую бытовую проблему быстро и аккуратно</p>
+    </div>
+    <div class="pop-grid">
       <?php foreach ($popular as $c):
+        $meta  = $popularMeta[$c['slug']] ?? ['icon' => '', 'desc' => ''];
         $min   = site_category_min_price($c['name']);
         $price = $min ?? ($fallbackPrice[$c['slug']] ?? null);
-        $short = site_chip_label($c['slug']) ?: $c['name'];
+        $name  = site_chip_label($c['slug']) ?: $c['name'];
+        $iconOk = $meta['icon'] && is_file(ROOT_DIR . '/theme/assets/images/icons/' . $meta['icon']);
       ?>
-      <a class="svc-card" href="/<?= e($c['slug']) ?>/">
-        <span class="svc-card__ico"><?= renderServiceIcon($c['slug']) ?></span>
-        <span class="svc-card__name"><?= e($short) ?></span>
-        <span class="svc-card__row">
-          <span class="svc-card__price"><?= $price ? 'от ' . e(rtrim(rtrim(number_format((float)$price, 2, '.', ''), '0'), '.')) . ' BYN' : 'цена по запросу' ?></span>
-          <span class="svc-card__cta" data-modal-open data-category="<?= e(site_chip_label($c['slug'])) ?>">Вызвать →</span>
+      <a class="pop-card" href="/<?= e($c['slug']) ?>/">
+        <span class="pop-card__top">
+          <span class="pop-card__ico">
+            <?php if ($iconOk): ?><img src="/assets/images/icons/<?= e($meta['icon']) ?>" alt="" loading="lazy">
+            <?php else: ?><?= renderServiceIcon($c['slug']) ?><?php endif; ?>
+          </span>
+          <span class="pop-card__name"><?= e($name) ?></span>
         </span>
+        <span class="pop-card__desc"><?= e($meta['desc']) ?></span>
+        <span class="pop-card__price"><?= $price ? 'от ' . e(rtrim(rtrim(number_format((float)$price, 2, '.', ''), '0'), '.')) . ' BYN' : 'цена по запросу' ?></span>
       </a>
       <?php endforeach; ?>
-    </div>
-
-    <!-- Плашки доверия: значения по макету, редактируются здесь -->
-    <div class="trust-row">
-      <span class="trust-badge"><span class="star">★</span><b>4.9</b><small>(1200+ отзывов)</small></span>
-      <span class="trust-badge">Фиксированная цена</span>
-      <span class="trust-badge">Безналичный расчет</span>
-      <span class="trust-badge">Официальный договор</span>
     </div>
   </div>
 </section>
