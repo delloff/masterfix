@@ -7,6 +7,7 @@ $chips = [
     'uslugi-elektrika'  => 'Электрика',
     'sborka-mebeli'     => 'Сборка мебели',
     'master-na-chas'    => 'Мелкий ремонт',
+    'otdelochnye-raboty' => 'Отделка',
 ];
 $activeChip = $order_category ?? 'Сантехника';
 if (!in_array($activeChip, $chips, true)) $activeChip = 'Сантехника';

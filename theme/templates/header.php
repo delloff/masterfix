@@ -12,6 +12,14 @@ $tgHref    = 'https://t.me/' . $phoneHref;
 
 // Категории для дропдауна и мобильного каталога
 $navCats = db()->query("SELECT * FROM service_cats WHERE published = 1 ORDER BY `order`, id")->fetchAll();
+
+// Пункты меню из админки: обычные страницы с тумблером «В меню» (порядок = menu_order).
+// Системные (Услуги, Цены, Галерея) в шапке всегда — тумблеров у них нет.
+$sysSlugs = get_system_slugs();
+$ph = implode(',', array_fill(0, count($sysSlugs), '?'));
+$menuSt = db()->prepare("SELECT title, slug FROM pages WHERE published = 1 AND show_in_menu = 1 AND slug NOT IN ($ph) ORDER BY menu_order, id");
+$menuSt->execute($sysSlugs);
+$menuPages = $menuSt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -61,9 +69,9 @@ $navCats = db()->query("SELECT * FROM service_cats WHERE published = 1 ORDER BY 
       </div>
       <a href="/price/">Цены</a>
       <a href="/gallery/">Галерея</a>
-      <a href="/garantiya/">Гарантия</a>
-      <a href="/contacts/">Контакты</a>
-      <a href="/o-nas/">О нас</a>
+      <?php foreach ($menuPages as $mp): ?>
+      <a href="/<?= e($mp['slug']) ?>/"><?= e($mp['title']) ?></a>
+      <?php endforeach; ?>
     </nav>
 
     <!-- Десктопные действия -->
@@ -114,10 +122,9 @@ $navCats = db()->query("SELECT * FROM service_cats WHERE published = 1 ORDER BY 
       <?php endforeach; ?>
       <a class="drawer__link" href="/price/">Цены</a>
       <a class="drawer__link" href="/gallery/">Галерея</a>
-      <a class="drawer__link" href="/info/">Инфо</a>
-      <a class="drawer__link" href="/garantiya/">Гарантия</a>
-      <a class="drawer__link" href="/contacts/">Контакты</a>
-      <a class="drawer__link" href="/o-nas/">О нас</a>
+      <?php foreach ($menuPages as $mp): ?>
+      <a class="drawer__link" href="/<?= e($mp['slug']) ?>/"><?= e($mp['title']) ?></a>
+      <?php endforeach; ?>
     </nav>
     <div class="drawer__foot">
       <button class="btn btn--accent btn--block" type="button" data-modal-open>Вызвать мастера →</button>

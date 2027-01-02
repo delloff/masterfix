@@ -66,7 +66,8 @@ function site_chip_label(string $catSlug): string {
         'uslugi-santehnika' => 'Сантехника',
         'uslugi-elektrika'  => 'Электрика',
         'sborka-mebeli'     => 'Сборка мебели',
-        'master-na-chas'    => 'Мелкий ремонт',
+        'master-na-chas' => 'Мелкий ремонт',
+        'otdelochnye-raboty' => 'Отделка',
     ];
     return $map[$catSlug] ?? '';
 }
