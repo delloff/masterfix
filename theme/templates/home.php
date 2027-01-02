@@ -106,3 +106,13 @@ $hasMaster = $masterFile !== '';
     </div>
   </div>
 </section>
+
+<?php // Остальные блоки главной из конструктора (стикеры уже отрисованы в hero) ?>
+<?php $homeBlocks = render_page_blocks($pdo, 'home', '', ['stickers']); ?>
+<?php if ($homeBlocks !== ''): ?>
+<section class="section">
+  <div class="wrap">
+    <?= $homeBlocks ?>
+  </div>
+</section>
+<?php endif; ?>
