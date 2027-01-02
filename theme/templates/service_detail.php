@@ -18,19 +18,14 @@ if ($category) {
     $related = array_slice($related, 0, 6);
 }
 
-// FAQ: типовые вопросы с подстановкой услуги и цены (позже можно вынести в админку)
-$faq = [
-    ['q' => 'Сколько стоит «' . $service['title'] . '»?',
-     'a' => $hasPrice
-        ? 'Стоимость — ' . $priceLabel . '. Точную цену мастер называет до начала работ, после осмотра — без скрытых доплат.'
-        : 'Цену мастер назовёт по телефону или после осмотра. Выезд и осмотр при заказе работ — бесплатно.'],
-    ['q' => 'Как быстро приедет мастер?',
-     'a' => 'Обычно в течение 45 минут по Минску. Оставьте заявку — перезвоним за 2 минуты и согласуем время.'],
-    ['q' => 'Какая гарантия на работы?',
-     'a' => 'Гарантия — 1 год. Если что-то пойдёт не так, приедем и исправим бесплатно.'],
-    ['q' => 'Как оплатить?',
-     'a' => 'Оплата после проверки работы: наличные, карта или безналичный расчёт. Материалы и расходники — отдельно, по чекам.'],
-];
+// FAQ: вопросы и ответы из конструктора блоков (админка → услуга → «Блоки страницы»)
+$faq = [];
+foreach (get_page_blocks($pdo, $service['slug']) as $b) {
+    if (($b['type'] ?? '') !== 'faq') continue;
+    foreach ($b['data']['items'] ?? [] as $it) {
+        if (trim((string)($it['q'] ?? '')) !== '') $faq[] = $it;
+    }
+}
 
 // Микроразметка: хлебные крошки + FAQ
 $bcItems = [
@@ -106,15 +101,8 @@ $faqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity'
 
 <section class="section">
   <div class="wrap">
-    <h2 class="section__title" style="margin-bottom:16px">Вопрос / ответ</h2>
-    <div class="faq">
-      <?php foreach ($faq as $f): ?>
-      <details class="faq__item">
-        <summary><?= e($f['q']) ?></summary>
-        <div class="faq__answer"><?= e($f['a']) ?></div>
-      </details>
-      <?php endforeach; ?>
-    </div>
+    <?php // FAQ — из конструктора блоков (админка → услуга → «Блоки страницы») ?>
+    <?= render_page_blocks($pdo, $service['slug'], 'faq') ?>
 
     <?php if ($related): ?>
     <h2 class="section__title" style="margin:28px 0 16px">Другие услуги раздела</h2>
@@ -136,4 +124,4 @@ $faqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity'
 </section>
 
 <script type="application/ld+json"><?= json_encode($bcLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
-<script type="application/ld+json"><?= json_encode($faqLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+<?php if ($faq): ?><script type="application/ld+json"><?= json_encode($faqLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script><?php endif; ?>

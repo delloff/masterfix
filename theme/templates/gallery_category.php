@@ -1,7 +1,7 @@
 <?php // Рубрика галереи. Данные даёт ядро: $gallery_category, $gallery_images. ?>
 <div class="wrap">
   <nav class="breadcrumbs" aria-label="Хлебные крошки">
-    <a href="/">Главная</a><span><a href="/galereya/">Галерея</a></span><span><?= e($gallery_category['name']) ?></span>
+    <a href="/">Главная</a><span><a href="/gallery/">Галерея</a></span><span><?= e($gallery_category['name']) ?></span>
   </nav>
 </div>
 <section class="section">

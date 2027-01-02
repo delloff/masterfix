@@ -19,7 +19,7 @@
         <div class="footer__links">
           <a href="/uslugi/">Услуги</a>
           <a href="/price/">Цены</a>
-          <a href="/galereya/">Галерея</a>
+          <a href="/gallery/">Галерея</a>
           <a href="/garantiya/">Гарантия</a>
           <a href="/o-nas/">О нас</a>
         </div>

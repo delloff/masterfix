@@ -1,15 +1,15 @@
 <?php
-// Блок «Вопрос/ответ». Данные: $data['items'] — список [['q'=>..., 'a'=>...], ...]
-// Аккордеон на нативных <details> — работает без JS. Оформление — на этапе дизайна.
+// Блок «Вопрос/ответ»: аккордеон на нативных <details>, оформление по макету.
+// Данные: $data['items'] — список [['q'=>..., 'a'=>...], ...]
 $items = $data['items'] ?? [];
 if (!$items) return;
 ?>
-<section class="faq">
-  <h2>Вопрос / ответ</h2>
+<h2 class="section__title" style="margin-bottom:16px">Вопрос / ответ</h2>
+<div class="faq">
   <?php foreach ($items as $it): ?>
-  <details class="qa">
+  <details class="faq__item">
     <summary><?= e($it['q'] ?? '') ?></summary>
-    <div class="ans"><?= nl2br(e($it['a'] ?? '')) ?></div>
+    <div class="faq__answer"><?= nl2br(e($it['a'] ?? '')) ?></div>
   </details>
   <?php endforeach; ?>
-</section>
+</div>

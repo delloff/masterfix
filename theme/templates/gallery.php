@@ -5,7 +5,7 @@
     <?php if ($gallery_cats): ?>
     <div class="gal-cats">
       <?php foreach ($gallery_cats as $gc): ?>
-      <a href="/galereya/<?= e($gc['slug']) ?>/"><?= e($gc['name']) ?></a>
+      <a href="/gallery/<?= e($gc['slug']) ?>/"><?= e($gc['name']) ?></a>
       <?php endforeach; ?>
     </div>
     <?php endif; ?>

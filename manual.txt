@@ -1,3 +1,16 @@
+
+
+Изучи проект:
+- Ядро: https://github.com/delloff/lynxcore
+- Сайт: https://github.com/delloff/masterfix
+
+«masterfix — сайт, lynxcore — движок, который клонируется в папку core/ внутри сайта. Правки в движок коммитятся отдельно, правки сайта — отдельно.»
+
+
+
+
+
+
 php -S 127.0.0.1:8001 core/router.php
 
 

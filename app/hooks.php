@@ -3,12 +3,7 @@
 
 /** Системные слаги: эти адреса обслуживают контроллеры, а не обычные страницы */
 function site_system_slugs(): array {
-    return ['price', 'galereya'];
-}
-
-/** Префикс рубрик галереи: /galereya/<slug>/ */
-function site_gallery_prefix(): string {
-    return 'galereya';
+    return ['price', 'gallery'];
 }
 
 /** Общие услуги: одна страница, вход из нескольких категорий.
@@ -53,6 +48,16 @@ function site_price_label(array $s): string {
     if ($p <= 0) return 'по запросу';
     $num = rtrim(rtrim(number_format($p, 2, '.', ''), '0'), '.');
     return 'от ' . $num . ' р.' . (!empty($s['unit']) ? ' / ' . $s['unit'] : '');
+}
+
+/** Стартовый набор стикеров для блока «Стикеры-задачи» (контент сайта, не ядра) */
+function site_default_stickers(): array {
+    return [
+        ['text' => '⚡ Замена розетки', 'category' => 'Электрика',     'color' => 'yellow'],
+        ['text' => '💧 Течет кран',    'category' => 'Сантехника',    'color' => 'cyan'],
+        ['text' => '🪚 Собрать шкаф',  'category' => 'Сборка мебели', 'color' => 'orange'],
+        ['text' => '📺 Повесить ТВ',   'category' => 'Мелкий ремонт', 'color' => 'green'],
+    ];
 }
 
 /** Короткая метка категории для чипсов в форме заказа */

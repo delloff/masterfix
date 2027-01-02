@@ -60,7 +60,7 @@ $navCats = db()->query("SELECT * FROM service_cats WHERE published = 1 ORDER BY 
         </div>
       </div>
       <a href="/price/">Цены</a>
-      <a href="/galereya/">Галерея</a>
+      <a href="/gallery/">Галерея</a>
       <a href="/garantiya/">Гарантия</a>
       <a href="/contacts/">Контакты</a>
       <a href="/o-nas/">О нас</a>
@@ -113,7 +113,7 @@ $navCats = db()->query("SELECT * FROM service_cats WHERE published = 1 ORDER BY 
       </details>
       <?php endforeach; ?>
       <a class="drawer__link" href="/price/">Цены</a>
-      <a class="drawer__link" href="/galereya/">Галерея</a>
+      <a class="drawer__link" href="/gallery/">Галерея</a>
       <a class="drawer__link" href="/info/">Инфо</a>
       <a class="drawer__link" href="/garantiya/">Гарантия</a>
       <a class="drawer__link" href="/contacts/">Контакты</a>
