@@ -29,7 +29,7 @@ $masterFile = is_file(ROOT_DIR . '/theme/assets/images/master.png')
 $hasMaster = $masterFile !== '';
 
 // Бегущая строка: список задач (редактируется здесь)
-$tickerItems = ['ЗАМЕНА РОЗЕТОК', 'РЕМОНТ СМЕСИТЕЛЯ', 'СБОРКА МЕБЕЛИ', 'НАВЕСКА ТВ И ПОЛОК', 'ЗАМЕНА ЗАМКОВ', 'УСТАНОВКА КАРНИЗОВ'];
+$tickerItems = ['ЗАМЕНА РОЗЕТОК', 'РЕМОНТ СМЕСИТЕЛЯ', 'СБОРКА МЕБЕЛИ', 'НАВЕСКА ТВ И ПОЛОК', 'ЗАМЕНА ЗАМКОВ', 'УСТАНОВКА КАРНИЗОВ', 'УСТРАНЕНИЕ ЗАСОРОВ', 'МОНТАЖ ЛЮСТР', 'ПОДКЛЮЧЕНИЕ ТЕХНИКИ', 'УСТАНОВКА СМЕСИТЕЛЯ'];
 ?>
 <section class="hero hero--home">
   <div class="wrap hero__inner">
@@ -75,7 +75,7 @@ $tickerItems = ['ЗАМЕНА РОЗЕТОК', 'РЕМОНТ СМЕСИТЕЛЯ'
   <div class="ticker__track">
     <?php for ($g = 0; $g < 2; $g++): ?>
     <div class="ticker__group">
-      <?php foreach ($tickerItems as $t): ?><span><?= e($t) ?></span><i>✦</i><?php endforeach; ?>
+      <?php for ($r = 0; $r < 2; $r++): foreach ($tickerItems as $t): ?><span><?= e($t) ?></span><i>✦</i><?php endforeach; endfor; ?>
     </div>
     <?php endfor; ?>
   </div>
